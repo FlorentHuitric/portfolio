@@ -1,6 +1,21 @@
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
+
+  // Valeurs remplies au démarrage par les variables d'environnement :
+  // NUXT_SMTP_HOST, NUXT_SMTP_PORT, NUXT_SMTP_USER, NUXT_SMTP_PASS, NUXT_SMTP_TO
+  runtimeConfig: {
+    smtp: {
+      host: '',
+      port: '465',
+      user: '',
+      pass: '',
+      to: ''
+    },
+    public: {
+      siteUrl: 'https://florent-huitric.fr'
+    }
+  },
 
   modules: [
     '@nuxtjs/tailwindcss',
