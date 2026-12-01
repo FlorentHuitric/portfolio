@@ -1,32 +1,8 @@
 <script setup lang="ts">
-useHead({
-  title: 'Florent Huitric - Développeur Web Fullstack',
-  meta: [
-    { name: 'description', content: 'Portfolio de Florent Huitric - Développeur Web Fullstack freelance spécialisé en Vue.js, Nuxt, Node.js. Créateur de Worduel et Kostum.' }
-  ]
-})
+import { projects, projectPath } from '~/data/projects'
+usePortfolioSeo('Florent Huitric — Développeur web freelance en Bretagne', 'Développeur web freelance en Bretagne et à distance. Sites, refontes et applications Laravel, Vue, Nuxt et React. Découvrez mes projets et parlons du vôtre.', '/', [{
+  '@type': 'ItemList', name: 'Projets de développement web de Florent Huitric',
+  itemListElement: projects.map((project, index) => ({ '@type': 'ListItem', position: index + 1, name: project.name, url: portfolioOrigin + projectPath(project.key) }))
+}])
 </script>
-
-<template>
-  <div>
-    <!-- Three.js Particles Background -->
-    <ClientOnly>
-      <ParticlesBackground />
-    </ClientOnly>
-
-    <!-- Hero Section -->
-    <HeroSection />
-
-    <!-- Projects Section -->
-    <ProjectsSection />
-
-    <!-- Skills Section -->
-    <SkillsSection />
-
-    <!-- Experience Section -->
-    <ExperienceSection />
-
-    <!-- Contact Section -->
-    <ContactSection />
-  </div>
-</template>
+<template><AstrenHome /></template>

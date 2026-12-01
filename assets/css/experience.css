@@ -1,0 +1,107 @@
+/* Day tokens come from the Astren Orison UI kit; copper text is deepened for readability. */
+:root { --button-gold:#e3c57a; --on-gold:#211723; --nav-bg:#0e0b12ed; --field-bg:#0e0b12; --field-border:#65566e; --aura:#c99b5542; --coral:#dd8a63; }
+:root[data-theme=day] {
+  --night:#f1e9da; --surface:#fbf5ea; --linen:#2a2018; --muted:#65564c;
+  --gold:#895020; --button-gold:#e3c57a; --blue:#4f6b7d; --line:#49321d26;
+  --nav-bg:#f1e9daed; --field-bg:#fffbf3; --field-border:#a39683; --aura:#c9974e45; --coral:#9d4927;
+  color-scheme:light;
+}
+.site-nav { background:var(--nav-bg); }
+.craft-strip { background:var(--surface); }
+.contact-section { background:radial-gradient(ellipse at 80% 80%,var(--aura),transparent 75%),var(--surface); }
+.contact-form-panel { border-color:var(--line); background:var(--surface); }
+.contact-form label { color:var(--linen); }
+.contact-form input,.contact-form textarea { background:var(--field-bg); color:var(--linen); border-color:var(--field-border); }
+.contact-form input::placeholder,.contact-form textarea::placeholder { color:var(--muted); opacity:1; }
+.contact-form-error { border-color:var(--coral); }
+.contact-success>span { color:var(--gold); }
+.button-gold { background:var(--button-gold); color:var(--on-gold); }
+.art-coordinate { color:var(--muted); }
+.project-art { color:#efe3d2; }
+.project-art .mini-mono { color:#b0c5d5; }
+.second-word b:nth-child(4) { color:#efe3d2; }
+.project-launch { color:#efe3d2; }
+.project-art:hover .project-launch { background:#e3c57a; color:#211723; }
+[data-theme=day] .nav-contact,[data-theme=day] .text-link { border-color:#89502066; }
+[data-theme=day] .hero-art:before { background:radial-gradient(ellipse,#d9b66a3d,transparent 68%); }
+[data-theme=day] .orbital { border-color:#89502030; }
+[data-theme=day] .inner-orbit { border-color:#4f6b7d30; }
+[data-theme=day] .regard-logo stop:first-child { stop-color:#ba8040; }
+[data-theme=day] .regard-logo stop:nth-child(2) { stop-color:#aa6a30; }
+[data-theme=day] .regard-logo stop:last-child { stop-color:#75431e; }
+::view-transition-old(root),::view-transition-new(root) { animation-duration:550ms; animation-timing-function:ease-in-out; }
+.theme-switch { flex-shrink:0; display:flex; align-items:center; justify-content:center; gap:9px; min-width:44px; height:44px; padding:0 12px; border:1px solid var(--line); border-radius:30px; background:transparent; color:var(--gold); transition:border-color .3s,background .3s; }
+.theme-switch:hover { border-color:var(--gold); background:color-mix(in srgb,var(--gold) 8%,transparent); }
+.theme-switch-label { font-size:10px; white-space:nowrap; }
+.theme-orb { display:block; width:23px; height:23px; }
+.theme-orb svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; overflow:visible; }
+.sun-core,.sun-rays,.moon-core { transform-origin:16px 16px; transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .4s; }
+.sun-core,.sun-rays { opacity:0; transform:rotate(-70deg) scale(.3); }
+[data-theme=day] .sun-core,[data-theme=day] .sun-rays { opacity:1; transform:rotate(0) scale(1); }
+[data-theme=day] .moon-core { opacity:0; transform:rotate(70deg) scale(.3); }
+.nav-inner { gap:20px; }
+.desktop-nav { gap:24px; }
+/* One sweep per interaction, with a quiet resting state. */
+.button,.nav-contact { position:relative; overflow:hidden; isolation:isolate; transition:background .3s,box-shadow .4s,transform .4s cubic-bezier(.22,1,.36,1),border-color .3s; }
+.button:before,.nav-contact:before { content:''; position:absolute; inset:-70% -30%; pointer-events:none; background:linear-gradient(110deg,transparent 38%,#fff7dc55 50%,transparent 62%); transform:translateX(-110%) rotate(-10deg); transition:transform .8s cubic-bezier(.22,1,.36,1); z-index:-1; }
+.button:not(:disabled):is(:hover,:focus-visible):before,.nav-contact:is(:hover,:focus-visible):before { transform:translateX(110%) rotate(-10deg); }
+.button:not(:disabled):is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:0 8px 28px #b17c3026; }
+.button:not(:disabled):active { transform:translateY(0) scale(.98); transition-duration:.15s; }
+.button>span,.nav-contact>span,.text-link>span { display:inline-block; transition:transform .4s cubic-bezier(.22,1,.36,1); }
+.button:not(:disabled):is(:hover,:focus-visible)>span,.nav-contact:is(:hover,:focus-visible)>span { transform:translate(3px,-3px); }
+.text-link { position:relative; }
+.text-link:after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+.text-link:is(:hover,:focus-visible):after { transform:scaleX(1); }
+.text-link:is(:hover,:focus-visible)>span { transform:translateX(4px); }
+.button:disabled:hover { transform:none; background:var(--button-gold); }
+/* The Regard watches over a small, moving celestial system. */
+.hero-art { overflow:clip; overflow-clip-margin:8px; }
+.hero-eye { animation:devotion-float 7s ease-in-out infinite; }
+.eye-aura { background:var(--aura); width:230px; height:230px; top:28%; left:25%; filter:blur(40px); animation:lunar-breath 6s ease-in-out infinite; }
+.outer-orbit { animation:devotion-orbit 26s linear infinite; }
+.inner-orbit { animation:devotion-orbit 38s linear infinite reverse; }
+.inner-orbit:after { content:'✧'; position:absolute; top:10%; right:10%; color:var(--blue); font-size:22px; line-height:1; }
+.outer-orbit:before { width:9px; height:9px; box-shadow:0 0 12px var(--gold); }
+.outer-orbit:after { width:5px; height:5px; }
+.art-star { animation:star-breath 5s ease-in-out infinite; }
+.star-b { animation-delay:-2s; }
+.star-c { animation-delay:-3s; }
+.devotion-signature { position:absolute; inset:auto 0 35px; display:grid; justify-items:center; gap:6px; color:var(--gold); }
+.devotion-signature strong { font:400 46px/1.25 'Pinyon Script','Cormorant Garamond',Georgia,serif; }
+.devotion-signature span { font:9px/1.7 var(--mono); letter-spacing:.19em; color:var(--blue); }
+.orbit-caption { bottom:24%; font-size:8px; }
+.coordinate-bottom { display:none; }
+.devotion-note { margin:24px 0 0; padding-left:18px; border-left:1px solid var(--gold); max-width:400px; }
+.devotion-note p { font:italic 22px/1.5 var(--serif)!important; color:var(--linen)!important; }
+.devotion-note cite { display:block; margin-top:10px; font:10px/1.8 var(--mono); color:var(--gold); font-style:normal; }
+.motion-toggle { font-size:10px; }
+@keyframes devotion-orbit { from {transform:translate(-50%,-50%) rotate(-25deg)} to {transform:translate(-50%,-50%) rotate(335deg)} }
+@keyframes devotion-float { 0%,100%{transform:translateY(5px) rotate(-1deg)} 50%{transform:translateY(-10px) rotate(1deg)} }
+@keyframes lunar-breath { 0%,100%{transform:scale(.85);opacity:.5} 50%{transform:scale(1.25);opacity:1} }
+@keyframes star-breath { 0%,100%{transform:scale(.8) rotate(0);opacity:.45} 50%{transform:scale(1.15) rotate(15deg);opacity:1} }
+[data-motion=off] *,[data-motion=off] *:before,[data-motion=off] *:after { animation-play-state:paused!important; }
+@media(max-width:1100px) { .theme-switch-label{display:none}.theme-switch{padding:0;width:44px}.nav-inner{gap:16px}.desktop-nav{gap:16px}.devotion-signature{bottom:0}.devotion-signature strong{font-size:39px} }
+@media(max-width:800px) {
+  .theme-switch { margin-left:auto; }
+  .hero { padding-bottom:85px; }
+  .hero-art { position:relative; width:100%; height:340px; top:auto; right:auto; opacity:1; margin-top:25px; grid-row:2; }
+  .hero-eye { width:290px; left:calc(50% - 145px); top:15%; }
+  .orbital { width:250px; height:250px; top:40%; }
+  .inner-orbit { width:190px; height:190px; }
+  .eye-aura { width:180px; height:180px; left:calc(50% - 90px); top:10%; }
+  .art-star.star-a { right:18%; top:12%; }.art-star.star-b{left:16%;bottom:35%}.art-star.star-c{right:12%;bottom:42%}
+  .orbit-axis{top:40%;width:80%;left:10%}.orbit-caption{display:none}
+  .devotion-signature{bottom:9px}.devotion-signature strong{font-size:37px}.devotion-signature span{font-size:8px}
+  .hero-art:before{inset:0}.hero-foot .motion-toggle{font-size:9px;max-width:165px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after { animation:none!important; transition:none!important; }
+  ::view-transition-old(root),::view-transition-new(root) { animation:none!important; }
+}
+
+/* Easter egg de l'oeil : la signature s'illumine un instant. */
+.devotion-signature strong { transition:text-shadow .6s ease, color .6s ease; }
+.devotion-signature.is-revealed strong { text-shadow:0 0 18px currentColor; }
+@media (prefers-reduced-motion: reduce) { .devotion-signature strong { transition:none; } }
+
+.hero-art .hero-eye { pointer-events:auto; touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; }
