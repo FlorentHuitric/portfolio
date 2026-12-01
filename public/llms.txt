@@ -1,0 +1,20 @@
+# Florent Huitric — Astren Orison
+> Développeur web freelance en Bretagne et à distance. Astren Orison est son identité créative.
+
+## Profil et services
+- [Portfolio](https://florent-huitric.fr/): parcours, technologies et contact.
+- [Développement web](https://florent-huitric.fr/developpement-web-bretagne): création et refonte de sites et applications.
+
+## Réalisations
+- [VBCQ](https://florent-huitric.fr/projets/vbcq): refonte du site du championnat de volley corpo, scores en direct, classements et espaces capitaines.
+- [Worduel](https://florent-huitric.fr/projets/worduel): jeu de mots multijoueur, React, GraphQL et WebSocket.
+- [Kostum](https://florent-huitric.fr/projets/kostum): contribution au sein de Maison Cadiou, dans un travail d’équipe.
+- [48h Volley](https://florent-huitric.fr/projets/48h-volley): plateforme événementielle, Laravel, Vue, Inertia et Stripe.
+- [Paris Entre Amis](https://florent-huitric.fr/projets/paris-entre-amis): pronostics, Next.js, React et Supabase.
+
+## Contact
+- Email : florent.huitric@gmail.com
+- [GitHub](https://github.com/FlorentHuitric)
+- [LinkedIn](https://www.linkedin.com/in/florent-huitric-1616aa93/)
+
+Ce document décrit le contenu public du portfolio. Les pages liées font référence.

@@ -25,3 +25,8 @@ npm-debug.log*
 
 # Cache
 .cache/
+
+# Local design review artifacts
+review/
+tools/reference.mjs
+tools/verify.mjs
