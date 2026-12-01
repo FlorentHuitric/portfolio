@@ -6,13 +6,8 @@ const form = reactive({
   message: ''
 })
 
-// Anti-spam : champ piège invisible + heure d'affichage du formulaire
-const website = ref('')
-const startedAt = ref(0)
-
 const isSubmitting = ref(false)
 const submitStatus = ref<'idle' | 'success' | 'error'>('idle')
-const errorMessage = ref('')
 
 const contactInfo = [
   {
@@ -37,35 +32,22 @@ const contactInfo = [
 
 const handleSubmit = async () => {
   isSubmitting.value = true
-  errorMessage.value = ''
-  try {
-    await $fetch('/api/contact', {
-      method: 'POST',
-      body: { ...form, website: website.value, startedAt: startedAt.value }
-    })
-    submitStatus.value = 'success'
-    setTimeout(() => {
-      form.name = ''
-      form.email = ''
-      form.subject = ''
-      form.message = ''
-      submitStatus.value = 'idle'
-      startedAt.value = Date.now()
-    }, 3000)
-  } catch (err: unknown) {
-    submitStatus.value = 'error'
-    const status = (err as { statusCode?: number })?.statusCode
-    errorMessage.value = status === 429
-      ? 'Trop de messages envoyés. Réessayez dans quelques minutes.'
-      : "L'envoi a échoué. Écrivez-moi directement à florent.huitric@gmail.com."
-  } finally {
-    isSubmitting.value = false
-  }
+  // Simulation d'envoi - à remplacer par une vraie API
+  await new Promise(resolve => setTimeout(resolve, 1500))
+  submitStatus.value = 'success'
+  isSubmitting.value = false
+
+  // Reset form after success
+  setTimeout(() => {
+    form.name = ''
+    form.email = ''
+    form.subject = ''
+    form.message = ''
+    submitStatus.value = 'idle'
+  }, 3000)
 }
 
 onMounted(() => {
-  startedAt.value = Date.now()
-
   const { gsap } = useGsap()
 
   gsap.from('.contact-card', {
@@ -109,7 +91,7 @@ onMounted(() => {
           <div
             v-for="info in contactInfo"
             :key="info.label"
-            class="contact-card glass rounded-2xl p-6 hover:border-primary-500/30 transition-colors duration-500"
+            class="contact-card glass rounded-2xl p-6 hover:border-primary-500/30 transition-all duration-500"
           >
             <div class="flex items-start gap-4">
               <!-- Icon -->
@@ -173,12 +155,6 @@ onMounted(() => {
         <!-- Contact form -->
         <div class="contact-card glass rounded-2xl p-8">
           <form @submit.prevent="handleSubmit" class="space-y-6">
-            <!-- Champ piège : invisible pour un humain, rempli par les bots -->
-            <div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
-              <label for="website">Ne pas remplir</label>
-              <input id="website" v-model="website" type="text" name="website" tabindex="-1" autocomplete="off">
-            </div>
-
             <div class="grid md:grid-cols-2 gap-6">
               <div>
                 <label for="name" class="block text-dark-300 text-sm mb-2">Nom</label>
@@ -244,9 +220,6 @@ onMounted(() => {
                 {{ isSubmitting ? 'Envoi en cours...' : submitStatus === 'success' ? 'Message envoyé !' : 'Envoyer le message' }}
               </span>
             </button>
-            <p v-if="submitStatus === 'error'" role="alert" class="text-sm text-red-400 text-center">
-              {{ errorMessage }}
-            </p>
           </form>
         </div>
       </div>

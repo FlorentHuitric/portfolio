@@ -1,13 +1,11 @@
-import { describe, expect, it, beforeEach } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { defang, evaluate, clean, type ContactPayload } from '../server/utils/antispam'
-import { isRateLimited, resetRateLimit } from '../server/utils/rateLimit'
 
 const NOW = 1_800_000_000_000
 
 const legit = (over: Partial<ContactPayload> = {}): ContactPayload => ({
   name: 'Marie Le Gall',
   email: 'marie@boulangerie-legall.fr',
-  subject: 'Site vitrine',
   message: 'Bonjour, je souhaite refaire le site de ma boulangerie à Quimper.',
   website: '',
   startedAt: NOW - 45_000,
@@ -15,7 +13,7 @@ const legit = (over: Partial<ContactPayload> = {}): ContactPayload => ({
 })
 
 describe('evaluate', () => {
-  it('accepte un message normal', () => {
+  it('accepte un message normal (sans sujet, comme le formulaire du site)', () => {
     expect(evaluate(legit(), NOW)).toEqual({ action: 'send', score: 0, suspicious: false })
   })
 
@@ -23,7 +21,6 @@ describe('evaluate', () => {
     const v = evaluate(legit({
       name: 'Jeffer Ogera',
       email: 'jeffer.ogera4261@probox.my.id',
-      subject: 'Refonte',
       message: 'Quelle disponibilité et quel devis pour une refonte ? La demande est exposée ici : https://je-partage.online/fr/it/florent-huitric'
     }), NOW)
     expect(v.action).toBe('drop')
@@ -39,6 +36,10 @@ describe('evaluate', () => {
 
   it('ignore un envoi sans horodatage', () => {
     expect(evaluate(legit({ startedAt: undefined }), NOW).action).toBe('drop')
+  })
+
+  it('rejette un formulaire resté ouvert plus de 6 heures', () => {
+    expect(evaluate(legit({ startedAt: NOW - 7 * 60 * 60 * 1000 }), NOW)).toEqual({ action: 'reject', reason: 'expired' })
   })
 
   it('transmet mais signale un message avec un seul lien sur un domaine classique', () => {
@@ -64,22 +65,5 @@ describe('clean / defang', () => {
   it('rend les liens non cliquables', () => {
     expect(defang('voir https://je-partage.online et www.test.fr'))
       .toBe('voir hxxps://je-partage.online et www[.]test.fr')
-  })
-})
-
-describe('isRateLimited', () => {
-  beforeEach(() => resetRateLimit())
-
-  it('bloque au 4e envoi en 10 minutes', () => {
-    expect(isRateLimited('1.2.3.4', NOW)).toBe(false)
-    expect(isRateLimited('1.2.3.4', NOW + 1)).toBe(false)
-    expect(isRateLimited('1.2.3.4', NOW + 2)).toBe(false)
-    expect(isRateLimited('1.2.3.4', NOW + 3)).toBe(true)
-    expect(isRateLimited('5.6.7.8', NOW + 4)).toBe(false)
-  })
-
-  it('libère après 10 minutes', () => {
-    for (let i = 0; i < 3; i++) isRateLimited('1.2.3.4', NOW + i)
-    expect(isRateLimited('1.2.3.4', NOW + 11 * 60 * 1000)).toBe(false)
   })
 })

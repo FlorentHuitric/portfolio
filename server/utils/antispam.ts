@@ -10,7 +10,7 @@
 export interface ContactPayload {
   name: string
   email: string
-  subject: string
+  subject?: string
   message: string
   /** Champ piège, invisible pour un humain : doit rester vide. */
   website?: string
@@ -86,12 +86,12 @@ export function evaluate(input: ContactPayload, now = Date.now()): Verdict {
   if (elapsed < LIMITS.minFillMs) return { action: 'drop', reason: 'too-fast', score: Infinity }
   if (elapsed > LIMITS.maxFillMs) return { action: 'reject', reason: 'expired' }
 
-  if (!input.name || !input.message || !input.subject) return { action: 'reject', reason: 'missing-fields' }
+  if (!input.name || !input.message) return { action: 'reject', reason: 'missing-fields' }
   if (!EMAIL_RE.test(input.email)) return { action: 'reject', reason: 'invalid-email' }
   if (input.message.length < 10) return { action: 'reject', reason: 'message-too-short' }
 
   let score = 0
-  const urls = extractUrls(`${input.subject} ${input.message} ${input.name}`)
+  const urls = extractUrls(`${input.subject ?? ''} ${input.message} ${input.name}`)
   if (urls.length >= 2) score += 2
   else if (urls.length === 1) score += 1
   if (extractUrls(input.name).length > 0) score += 2

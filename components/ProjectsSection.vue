@@ -15,6 +15,22 @@ const projects = [
     tags: ['Laravel', 'PHP', 'Alpine.js'],
     link: 'https://kostum.fr',
     gradient: 'bg-gradient-to-br from-amber-500/30 via-orange-500/20 to-red-500/30'
+  },
+  {
+    title: '48h Volley',
+    description: 'Plateforme complète pour un tournoi de volley-ball : inscription d\'équipes avec paiement Stripe, galerie photos interactive, blog et dashboard multi-rôles pour joueurs et organisateurs.',
+    image: '/projects/48hvolley.png',
+    tags: ['Laravel', 'Vue.js', 'Inertia.js', 'Tailwind CSS', 'Stripe'],
+    link: 'https://48hvolley.cloud',
+    gradient: 'bg-gradient-to-br from-blue-500/30 via-indigo-500/20 to-violet-500/30'
+  },
+  {
+    title: 'Paris Entre Amis',
+    description: 'Application de paris sportifs entre amis sur la Ligue 1. Système de tokens, prédictions de scores exacts, double classement et statistiques avancées des équipes.',
+    image: '/projects/paris-entre-amis.png',
+    tags: ['Next.js', 'React', 'Supabase', 'Tailwind CSS', 'TypeScript'],
+    link: 'https://bet.florent-huitric.fr',
+    gradient: 'bg-gradient-to-br from-green-500/30 via-lime-500/20 to-yellow-500/30'
   }
 ]
 
